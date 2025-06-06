@@ -10,8 +10,11 @@ const baseURL =
     ? "https://co-cddo.github.io"
     : "http://localhost:8080";
 
-// fullSiteUrl: combine baseURL + pathPrefix (remove leading/trailing slashes in pathPrefix for clean join)
-const fullSiteUrl = `${baseURL}${pathPrefix.replace(/^\/|\/$/g, '')}`; 
+// Ensure the baseURL ends with a slash
+const fullBaseURL = baseURL.endsWith("/") ? baseURL : `${baseURL}/`;
+
+// fullSiteUrl: combine fullBaseURL + pathPrefix
+const fullSiteUrl = `${fullBaseURL}${pathPrefix.replace(/^\/|\/$/g, '')}`;
 
 module.exports = {
   siteEnvironment: eleventyEnv,
