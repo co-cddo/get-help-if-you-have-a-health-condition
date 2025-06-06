@@ -2,7 +2,7 @@
 
 {% block beforeContent %}
   {{ govukComponent("back-link", {
-    href: backlink,
+    href: backlink | url,
     text: "Back"
   }) }}
 {% endblock %}

@@ -1,14 +1,17 @@
 const eleventyEnv = process.env.ELEVENTY_ENV || "development";
-const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/";
 
-// Ensure trailing slash is removed from baseURL (for clean joins)
+const pathPrefix =
+  eleventyEnv === "production"
+    ? "/get-help-if-you-have-a-health-condition/"
+    : "/";
+
 const baseURL =
   eleventyEnv === "production"
-    ? "https://get-help-if-you-have-a-health-condition.digital.cabinet-office.gov.uk"
+    ? "https://co-cddo.github.io"
     : "http://localhost:8080";
 
-// Useful for metadata like Open Graph
-const fullSiteUrl = `${baseURL}${pathPrefix}`.replace(/\/+$/, "");
+// fullSiteUrl: combine baseURL + pathPrefix (remove leading/trailing slashes in pathPrefix for clean join)
+const fullSiteUrl = `${baseURL}${pathPrefix.replace(/^\/|\/$/g, '')}`; 
 
 module.exports = {
   siteEnvironment: eleventyEnv,
@@ -17,6 +20,5 @@ module.exports = {
   siteDescription: "Managing a long term health condition or disability",
   siteEmail: "health-work-research@digital.cabinet-office.gov.uk",
   pathPrefix,
-  fullSiteUrl,
-  siteOgImage: `${fullSiteUrl}/assets/images/govuk-opengraph-image.png`
+  fullSiteUrl
 };
