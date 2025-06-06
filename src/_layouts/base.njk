@@ -79,22 +79,22 @@
     navigation: [
       {
         text: "Home",
-        href: "{{ '/' | url }}",
+        href: "/" | url,
         active: (page.url == "/")
       },
       {
         text: "Currently getting",
-        href: "{{ '/currently-getting/' | url }}",
+        href: "/currently-getting/" | url,
         active: (page.url == "/currently-getting/")
       },
       {
         text: "Entitled to",
-        href: "{{ '/entitled-to/' | url }}",
+        href: "/entitled-to/" | url,
         active: (page.url == "/entitled-to/")
       },
       {
         text: "Applications",
-        href: "{{ '/applications/' | url }}",
+        href: "/applications/" | url,
         active: (page.url == "/applications/")
       }
     ]
@@ -116,11 +116,11 @@
         items: [
           {
             text: "Cookies and privacy policy",
-            href: "{{ '/cookies-and-privacy-policy/' | url }}"
+            href: "/cookies-and-privacy-policy/" | url
           },
           {
             text: "Accessibility statement",
-            href: "{{ '/accessibility-statement/' | url }}"
+            href: "/accessibility-statement/" | url
           }
         ]
       }

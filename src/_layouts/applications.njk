@@ -29,22 +29,22 @@
         items: [
           {
             text: "Applications in progress",
-            href: "{{ '/applications/' | url }}",            
+            href: "/applications/" | url,            
             active: (page.url == "/applications/")
           },
           {
             text: "Actions you need to take",
-            href: "{{ '/applications/actions-you-need-to-take/' | url }}",
+            href: "/applications/actions-you-need-to-take/" | url,
             active: (page.url == "/applications/actions-you-need-to-take/")
           },
           {
             text: "Your activity log",
-            href: "{{ '/applications/your-activity-log/' | url }}",
+            href: "/applications/your-activity-log/" | url,
             active: (page.url == "/applications/your-activity-log/")
           },
           {
             text: "Previous applications",
-            href: "{{ '/applications/previous-applications/' | url }}",
+            href: "/applications/previous-applications/" | url,
             active: (page.url == "/applications/previous-applications/")
           }
         ]

@@ -3,8 +3,8 @@ const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
 
 module.exports = async function (eleventyConfig) {
 
-∂
-  const pathPrefix = eleventyEnv === "production"
+
+  const pathPrefix = process.env.ELEVENTY_PATH_PREFIX === "production"
     ? "/get-help-if-you-have-a-health-condition/"
     : "/";
 
