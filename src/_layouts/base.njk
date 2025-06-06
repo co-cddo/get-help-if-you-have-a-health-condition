@@ -18,7 +18,7 @@
   {# Open Graph metadata #}
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ meta.siteDescription | default('Get help if you’re taking time off work due to a health condition') }}">
-  <meta property="og:image" content="{{ meta.siteOgImage }}">
+  <meta property="og:image" content="{{ '/assets/images/govuk-opengraph-image.png' | url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
@@ -70,7 +70,7 @@
       tag: {
         text: "Prototype"
       },
-      html: "This is a prototype for research purposes only. Please help us improve it by <a class=\"govuk-link govuk-link--no-visited-state\" href=\"\">sharing your feedback</a>."
+      html: "This is a prototype for research purposes only. Please help us improve it by <a class=\"govuk-link govuk-link--no-visited-state\" href=\"#0\">sharing your feedback</a>."
     }) }}
 
   </div>
@@ -78,23 +78,23 @@
   {{ govukComponent("service-navigation", {
     navigation: [
       {
-        href: "/",
         text: "Home",
+        href: "{{ '/' | url }}",
         active: (page.url == "/")
       },
       {
-        href: "/currently-getting/",
         text: "Currently getting",
+        href: "{{ '/currently-getting/' | url }}",
         active: (page.url == "/currently-getting/")
       },
       {
-        href: "/entitled-to/",
         text: "Entitled to",
+        href: "{{ '/entitled-to/' | url }}",
         active: (page.url == "/entitled-to/")
       },
       {
-        href: "/applications/",
         text: "Applications",
+        href: "{{ '/applications/' | url }}",
         active: (page.url == "/applications/")
       }
     ]
@@ -115,12 +115,12 @@
         html: "<p class=\"govuk-body-s\">This is a prototype used for research and testing only. It is confidential and not for public sharing.</p>",
         items: [
           {
-            href: "/cookies-and-privacy-policy/" | absoluteUrl,
-            text: "Cookies and privacy policy"
+            text: "Cookies and privacy policy",
+            href: "{{ '/cookies-and-privacy-policy/' | url }}"
           },
           {
-            href: "/accessibility-statement/" | absoluteUrl,
-            text: "Accessibility statement"
+            text: "Accessibility statement",
+            href: "{{ '/accessibility-statement/' | url }}"
           }
         ]
       }

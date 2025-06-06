@@ -1,7 +1,16 @@
-const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/";
 const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
 
+
 module.exports = async function (eleventyConfig) {
+
+
+  // Set your pathPrefix for GitHub Pages subdirectory (production) or root (dev)
+  const pathPrefix = process.env.ELEVENTY_PATH_PREFIX || "/";
+
+
+  const pathPrefix = eleventyEnv === "production"
+    ? "/get-help-if-you-have-a-health-condition/"
+    : "/";
 
 
   // Watch for changes
@@ -63,7 +72,7 @@ module.exports = async function (eleventyConfig) {
       layouts: "_layouts",
       data: "_data"
     },
-    pathPrefix,
+    pathPrefix: pathPrefix,
     templateFormats: ["md", "njk", "html"],
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
