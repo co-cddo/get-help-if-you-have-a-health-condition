@@ -1,0 +1,34 @@
+---
+layout: applications.njk
+title: Your applications
+permalink: /applications/actions-you-need-to-take/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+{%- from "src/assets/styles/components/timeline/macro.njk" import govukTimeline -%}
+
+{% block content %}
+
+  <h2>Actions you need to take</h2>
+
+  <p>What you need to do to ensure you get the support you need.</p>
+
+  {{ govukTimeline({
+    items: [
+      {
+        title: "Submit more information for your Access to Work application",
+        date: "2025-04-02",
+        isByDate: true,
+        html: "<p class=\"govuk-body\">We need a confirmation letter from your employer outlining your job role and how your condition affects you. Please <a class=\"govuk-link govuk-link--no-visited-state\" href=\"#0\">provide the requested information</a>.</p>"
+      },
+      {
+        title: "Submit more information for your Universal Credit application",
+        date: "2025-06-15",
+        isByDate: true,
+        html: "<p class=\"govuk-body\">We need your last three months of bank statements to confirm your financial situation. Please <a class=\"govuk-link govuk-link--no-visited-state\" href=\"#0\">provide the requested information</a>.</p>"
+      }
+    ]
+  }) }}
+
+{% endblock %}

@@ -1,0 +1,143 @@
+---
+title: Personalised support for Barbara Clark
+permalink: /
+date: Last Modified
+---
+
+{% extends "../_layouts/dashboard.njk" %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">Personalised support for</span>
+    <h1 class="govuk-heading-xl">Barbara Clark</h1>
+  </div>
+
+</div>
+
+<div class="govuk-grid-row govuk-dashboard">
+
+  <div class="govuk-grid-column-one-half govuk-dashboard__column">
+
+    <div class="govuk-summary-card">
+
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">What you currently get</h2>
+        <div class="govuk-summary-card__actions">
+          <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-regular" href="/currently-getting/">View all<span class="govuk-visually-hidden"> support you currently get</span></a>
+        </div>
+      </div>
+
+      <div class="govuk-summary-card__content">
+        <ul class="govuk-list govuk-list--spaced">
+          <li><a class="govuk-link govuk-link--no-visited-state" href="/currently-getting/ESA-2025-001234/">Employment and Support Allowance</a></li>
+          <li><a class="govuk-link govuk-link--no-visited-state" href="/currently-getting/PIP-2025-001234/">Personal Independence Payment</a></li>
+          <li><a class="govuk-link govuk-link--no-visited-state" href="/currently-getting/NHS-2025-001234/">Free NHS prescriptions</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="govuk-grid-column-one-half govuk-dashboard__column">
+
+    <div class="govuk-summary-card">
+
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Support you’re entitled to</h2>
+        <div class="govuk-summary-card__actions">
+          <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-regular" href="/entitled-to/">View all<span class="govuk-visually-hidden"> support you’re entitled to</span></a>
+        </div>
+      </div>
+
+      <div class="govuk-summary-card__content">
+        <ul class="govuk-list govuk-list--bullet">
+          <li>Industrial Injury Disablement</li>
+          <li>Disabled bus pass</li>
+          <li>Blue Badge</li>
+          <li>Free NHS dental treatment</li>
+          <li>Personal Health Budget</li>
+          <li>Reasonable adjustments</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="govuk-grid-row govuk-dashboard">
+
+  <div class="govuk-grid-column-full">
+
+    <div class="govuk-summary-card">
+
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Your applications</h2>
+        <div class="govuk-summary-card__actions">
+          <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-regular" href="/applications/">View all<span class="govuk-visually-hidden"> support applications</span></a>
+        </div>
+      </div>
+
+      <div class="govuk-summary-card__content">
+
+        <p class="govuk-body">You have 3 applications in progress.</p>
+
+        {% set universalCreditStatus = govukComponent("tag", {
+          classes: "govuk-tag--yellow govuk-!-margin-bottom-1",
+          text: "Action needed"
+        }) %}
+
+        {% set accessToWorkStatus = govukComponent("tag", {
+          classes: "govuk-tag--yellow govuk-!-margin-bottom-1",
+          text: "Action needed"
+        }) %}
+
+        {% set disabledFacilitiesGrantStatus = govukComponent("tag", {
+          classes: "govuk-tag--light-blue govuk-!-margin-bottom-1",
+          text: "Pending decision"
+        }) %}
+
+        {{ govukComponent("summary-list", {
+          classes: "govuk-summary-list--no-border",
+          rows: [
+            {
+              key: {
+                text: "Universal Credit"
+              },
+              value: {
+                html: universalCreditStatus + "<p class=\"govuk-body govuk-text--secondary\">More information is needed before your application can be processed.</p>"
+              }
+            },
+            {
+              key: {
+                text: "Access to Work"
+              },
+              value: {
+                html: accessToWorkStatus + "<p class=\"govuk-body govuk-text--secondary\">You need to provide supporting documents.</p>"
+              }
+            },
+            {
+              key: {
+                text: "Disabled Facilities Grant"
+              },
+              value: {
+                html: disabledFacilitiesGrantStatus + "<p class=\"govuk-body govuk-text--secondary\">A decision is expected by 15 June 2025.</p>"
+              }
+            }
+          ]
+        }) }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,167 @@
+---
+layout: content.njk
+title: Cookies and privacy policy
+permalink: /cookies-and-privacy-policy/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+{% block content %}
+
+  <h1>{{ title }}</h1>
+
+  <p>Cookies are small files saved on your phone, tablet or computer when you visit a website.</p>
+
+  <p>We use cookies to make the Find support after a fit note prototype work properly and to understand how people use these pages, so we can improve the content.</p>
+
+  <h2>Essential cookies</h2>
+
+  <p>Essential cookies help keep the prototype running properly. We do not need to ask your permission to use these.</p>
+
+  <p>Essential cookies we use:</p>
+
+  {{ govukComponent("table", {
+    head: [
+      {
+        text: "Name"
+      },
+      {
+        text: "Purpose"
+      },
+      {
+        text: "Expires"
+      }
+    ],
+    rows: [
+      [
+        {
+          text: "cookie_preferences"
+        },
+        {
+          text: "Saves your cookie consent settings"
+        },
+        {
+          text: "1 year"
+        }
+      ]
+    ]
+  }) }}
+
+  <h2>Analytics cookies (optional)</h2>
+
+  <p>With your permission, we use Google Analytics (GA4) and MS Clarity to collect information about how you use the service.</p>
+
+  <p>This helps us understand what’s working well and what we could improve. Google and MS Clarity cannot use or share this data with anyone.</p>
+
+  <p>Google Analytics collects anonymised information about:</p>
+
+  <ul>
+    <li>how you arrived at the service</li>
+    <li>which pages you visit and how long you spend on them</li>
+    <li>what you click on and how far you scroll</li>
+    <li>interactions like mouse movements, clicks and scrolling</li>
+    <li>if and when you submit any forms</li>
+  </ul>
+
+  <p>Analytics cookies we use:</p>
+
+  {{ govukComponent("table", {
+    head: [
+      {
+        text: "Name"
+      },
+      {
+        text: "Purpose"
+      },
+      {
+        text: "Expires"
+      }
+    ],
+    rows: [
+      [
+        {
+          text: "_ga"
+        },
+        {
+          text: "Helps us count how many people visit this website by tracking if you’ve visited before"
+        },
+        {
+          text: "2 years"
+        }
+      ],
+      [
+        {
+          text: "_gid"
+        },
+        {
+          text: "Tracks an individual session on your device to understand user journeys"
+        },
+        {
+          text: "24 hours"
+        }
+      ],
+      [
+        {
+          text: "_clck"
+        },
+        {
+          text: "This helps check if you have visited the site before"
+        },
+        {
+          text: "1 year"
+        }
+      ],
+      [
+        {
+          text: "_clsk"
+        },
+        {
+          text: "This helps understand how you use the site"
+        },
+        {
+          text: "When you close your browser"
+        }
+      ],
+      [
+        {
+          text: "CLID"
+        },
+        {
+          text: "This checks if you have used MS Clarity before"
+        },
+        {
+          text: "1 year"
+        }
+      ],
+      [
+        {
+          text: "MUID"
+        },
+        {
+          text: "This helps with things like advertising and site analytics"
+        },
+        {
+          text: "2 years"
+        }
+      ]
+    ]
+  }) }}
+
+  <h2>Managing your cookie preferences</h2>
+
+  <p>When you visit Find support after a fit note, we will ask if you want to accept analytics cookies.</p>
+
+  <p>Your preferences are stored using Google’s Consent Mode. This ensures that data is only collected if you agree.</p>
+
+  <p>You can manage or withdraw your cookie preferences at any time.
+
+  <p>Please note: changes will only apply if you use the same browser and device and have not cleared your cookies.</p>
+
+  <h2>How we protect your privacy</h2>
+
+  <p>We do not collect any information that can directly identify you.</p>
+
+  <p>Your IP address is anonymised, and no personal or sensitive information is shared with Google.</p>
+
+{% endblock %}

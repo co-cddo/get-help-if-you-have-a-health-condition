@@ -1,0 +1,79 @@
+// --------------------------------
+
+// Typography
+
+// --------------------------------
+
+.govuk-prose {
+
+  h1:not([class]) {
+    @extend .govuk-heading-xl;
+  }
+
+  h2:not([class]) {
+    @extend .govuk-heading-l;
+  }
+
+  h3:not([class]) {
+    @extend .govuk-heading-m;
+  }
+
+  h4:not([class]) {
+    @extend .govuk-heading-s;
+  }
+
+  p:not([class]) {
+    @extend .govuk-body;
+  }
+
+  ul:not([class]) {
+    @extend .govuk-list;
+    @extend .govuk-list--bullet;
+    @extend .govuk-list--spaced;
+  }
+
+  ol:not([class]) {
+    @extend .govuk-list;
+    @extend .govuk-list--number;
+    @extend .govuk-list--spaced;
+  }
+
+  ul > ul {
+    @extend .govuk-list;
+    @extend .govuk-list--bullet;
+    margin-bottom: 0; // Reset margin bottom if nested ul’s
+  }
+
+  a:not([class]) {
+    @extend .govuk-link;
+    @extend .govuk-link--no-visited-state;
+  }
+
+  table:not([class]) {
+    @extend .govuk-table;
+  }
+
+  table thead {
+    @extend .govuk-table__header;
+  }
+
+  table thead th {
+    @extend .govuk-table__header;
+  }
+
+  table tbody td {
+    @extend .govuk-table__cell;
+  }
+
+  blockquote:not([class]) {
+    @extend .govuk-inset-text;
+    margin-left: 0;
+  }
+
+  hr:not([class]) {
+    @extend .govuk-section-break;
+    @extend .govuk-section-break--xl;
+    @extend .govuk-section-break--visible;
+  }
+
+}

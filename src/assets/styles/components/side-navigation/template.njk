@@ -1,0 +1,13 @@
+<nav class="govuk-side-navigation{% if params.classes %} {{ params.classes }}{% endif %}" aria-label="Side navigation">
+
+  <ul class="govuk-side-navigation__list">
+
+    {% for item in params.items %}
+    <li class="govuk-side-navigation__item{% if item.active %} govuk-side-navigation__item--active{% endif %}">
+      <a class="govuk-side-navigation__link govuk-link govuk-link--no-visited-state" href="{{ item.href }}"{% if item.active %} aria-current="true"{% endif %}>{{ item.text }}</a>
+    </li>
+    {% endfor %}
+
+  </ul>
+
+</nav>

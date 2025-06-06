@@ -1,0 +1,28 @@
+<div class="govuk-timeline{% if params.classes %} {{ params.classes }}{% endif %}">
+
+  {% for item in params.items %}
+    <div class="govuk-timeline__item">
+
+      <div class="govuk-timeline__heading">
+        <h3 class="govuk-timeline__title govuk-heading-m">{{ item.title }}</h3>
+        <time class="govuk-body-s govuk-text--secondary" datetime="{{ item.date or item.byDate }}">
+          {% if item.isByDate %}
+            By {{ item.date | friendlyDateLong }}
+          {% else %}
+            {{ item.date | friendlyDateLong }}
+          {% endif %}
+        </time>
+      </div>
+
+      <div class="govuk-timeline__content">
+        {% if item.text %}
+          <p class="govuk-body">{{ item.text }}</p>
+        {% elseif item.html %}
+          {{ item.html | safe }}
+        {% endif %}
+      </div>
+
+    </div>
+  {% endfor %}
+
+</div>

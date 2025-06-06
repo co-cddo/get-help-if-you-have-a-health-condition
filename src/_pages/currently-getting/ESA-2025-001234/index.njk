@@ -1,0 +1,127 @@
+---
+layout: content.njk
+title: Employment and Support Allowance
+permalink: /currently-getting/esa-2025-001234/
+backlink: /currently-getting/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+<h1>{{ title }}</h1>
+
+<p>View the details of your application, including its status, key dates, and any required actions.</p>
+
+<h2>Award details</h2>
+
+{% set status = govukComponent("tag", {
+  classes: "govuk-tag--green govuk-!-margin-bottom-1",
+  text: "Approved"
+}) %}
+
+{% set rows = [
+  {
+    key: {
+      text: "Status"
+    },
+    value: {
+      html: status + "<p class=\"govuk-body govuk-text--secondary\">You’ll receive regular payments while you’re unable to work due to your health condition.</p>"
+    }
+  },
+  {
+    key: {
+      text: "Reference"
+    },
+    value: {
+      text: "ESA-2025-001234"
+    }
+  },
+  {
+    key: {
+      text: "Received"
+    },
+    value: {
+      text: "25 December 2024"
+    }
+  },
+  {
+    key: {
+      text: "Awarded"
+    },
+    value: {
+      text: "18 March 2025"
+    }
+  },
+  {
+    key: {
+      text: "Expires"
+    },
+    value: {
+      text: "18 March 2028"
+    }
+  }
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>Payment details</h2>
+
+{% set rows = [
+  {
+    key: {
+      text: "First payment"
+    },
+    value: {
+      text: "30 March 2025"
+    }
+  },
+  {
+    key: {
+      text: "Next payment date"
+    },
+    value: {
+      html: "<p class=\"govuk-body\">16 March 2025</p><p class=\"govuk-body govuk-text--secondary\">Payments every two weeks</p>"
+    }
+  },
+  {
+    key: {
+      text: "Payment amount"
+    },
+    value: {
+      text: "£390"
+    }
+  },
+  {
+    key: {
+      text: "Payment method"
+    },
+    value: {
+      text: "Direct deposit to your bank account"
+    }
+  }
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>What happens next</h2>
+
+<p>You do not need to reapply unless your circumstances change.</p>
+
+<p>Your claim will be reviewed in March 2028 to check if you still qualify.</p>
+
+<p>Actions you can take:</p>
+
+<ul class="govuk-list govuk-list--spaced">
+  <li><a href="#0">View full decision letter</a></li>
+  <li><a href="#0">Report a change in cicumstances</a></li>
+</ul>

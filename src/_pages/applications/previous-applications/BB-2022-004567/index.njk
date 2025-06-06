@@ -1,0 +1,82 @@
+---
+layout: content.njk
+title: Blue Badge
+permalink: /applications/previous-applications/BB-2022-004567/
+backlink: /applications/previous-applications/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+<h1>{{ title }}</h1>
+
+<p>View the details of your application, including its status, key dates, and any required actions.</p>
+
+<h2>Award details</h2>
+
+{% set status = govukComponent("tag", {
+  classes: "govuk-tag--grey govuk-!-margin-bottom-1",
+  text: "Expired"
+}) %}
+
+{% set rows = [
+  {
+    key: {
+      text: "Status"
+    },
+    value: {
+      html: status + "<p class=\"govuk-body govuk-text--secondary\">Your Blue Badge was valid for 3 years and is no longer active.</p>"
+    }
+  },
+  {
+    key: {
+      text: "Reference"
+    },
+    value: {
+      html: "BB-2022-004567"
+    }
+  },
+  {
+    key: {
+      text: "Received"
+    },
+    value: {
+      html: "12 March 2022"
+    }
+  },
+  {
+    key: {
+      text: "Aawarded"
+    },
+    value: {
+      html: "5 April 2022"
+    }
+  },
+  {
+    key: {
+      text: "Expired"
+    },
+    value: {
+      html: "20 March 2025"
+    }
+  }
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>Usage details</h2>
+
+<p>You used your Blue Badge for parking concessions while travelling. It allowed you to park closer to your destination in permitted areas.</p>
+
+<hr>
+
+<h2>What happens next</h2>
+
+<p>Your Blue Badge has expired. You may be eligible to apply for a new one if you still meet the criteria.</p>
+
+<p><a href="#0">Apply for a new Blue Badge</a></p>

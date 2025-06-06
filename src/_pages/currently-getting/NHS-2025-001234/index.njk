@@ -1,0 +1,80 @@
+---
+layout: content.njk
+title: Free NHS prescriptions
+permalink: /currently-getting/nhs-2025-001234/
+backlink: /currently-getting/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+<h1>{{ title }}</h1>
+
+<p>View the details of your application, including its status, key dates, and any required actions.</p>
+
+<h2>Award details</h2>
+
+{% set status = govukComponent("tag", {
+  classes: "govuk-tag--green govuk-!-margin-bottom-1",
+  text: "Approved"
+}) %}
+
+{% set rows = [
+{
+  key: {
+    text: "Status"
+  },
+  value: {
+    html: status
+  }
+},
+{
+  key: {
+    text: "Reference"
+  },
+  value: {
+    text: "NHS-2025-001234"
+  }
+},
+{
+  key: {
+    text: "Received"
+  },
+  value: {
+    text: "18 March 2025"
+  }
+},
+{
+  key: {
+    text: "Awarded"
+  },
+  value: {
+    html: "<p class=\"govuk-body\">25 March 2025</p><p class=\"govuk-body govuk-text--secondary\">Renewal date on 25 March 2028</p>"
+  }
+},
+{
+  key: {
+    text: "Expires"
+  },
+  value: {
+    text: "18 March 2028"
+  }
+}
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>What happens next</h2>
+
+<p>You are now eligible for Free NHS prescriptions based on your long-term health condition.</p>
+
+<p>This means you will not need to pay for prescriptions related to your condition for the duration of your award.</p>
+
+<p>Your eligibility for free prescriptions will be reviewed in March 2028, at which time DWP will assess whether you still qualify for this service based on your condition.</p>
+
+<p><a href="#0">Report a change in cicumstances</a></p>

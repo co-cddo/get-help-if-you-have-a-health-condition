@@ -1,0 +1,170 @@
+---
+layout: minimal.njk
+title: What you currently get
+permalink: /currently-getting/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+
+      <div class="govuk-prose">
+
+        <h1>{{ title }}</h1>
+
+        <p>You’re getting help with all of the following.</p>
+
+        <h2>Benefits and financial help</h2>
+
+        {{ govukComponent("summary-list", {
+          card: {
+            title: {
+              text: "Employment and Support Allowance"
+            },
+            actions: {
+              items: [
+                {
+                  classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+                  href: "/currently-getting/ESA-2025-001234/",
+                  text: "View",
+                  visuallyHiddenText: "Employment and Support Allowance"
+                }
+              ]
+            }
+          },
+          rows: [
+            {
+              key: {
+                text: "Reference"
+              },
+              value: {
+                text: "ESA-2025-001234"
+              }
+            },
+            {
+              key: {
+                text: "Awarded"
+              },
+              value: {
+                text: "18 March 2025"
+              }
+            },
+            {
+              key: {
+                text: "Expires"
+              },
+              value: {
+                text: "18 March 2028"
+              }
+            }
+          ]
+        }) }}
+
+        {{ govukComponent("summary-list", {
+          card: {
+            title: {
+              text: "Personal Independence Payment"
+            },
+            actions: {
+              items: [
+                {
+                  classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+                  href: "/currently-getting/PIP-2025-001234/",
+                  text: "View",
+                  visuallyHiddenText: "Personal Independence Payment"
+                }
+              ]
+            }
+          },
+          rows: [
+            {
+              key: {
+                text: "Reference"
+              },
+              value: {
+                text: "PIP-2025-001234"
+              }
+            },
+            {
+              key: {
+                text: "Awarded"
+              },
+              value: {
+                text: "18 March 2025"
+              }
+            },
+            {
+              key: {
+                text: "Expires"
+              },
+              value: {
+                text: "18 March 2028"
+              }
+            }
+          ]
+        }) }}
+
+        {{ govukComponent("summary-list", {
+          card: {
+            title: {
+              text: "Free NHS prescriptions"
+            },
+            actions: {
+              items: [
+                {
+                  classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+                  href: "/currently-getting/NHS-2025-001234/",
+                  text: "View",
+                  visuallyHiddenText: "Free NHS prescriptions"
+                }
+              ]
+            }
+          },
+          rows: [
+            {
+              key: {
+                text: "Reference"
+              },
+              value: {
+                text: "NHS-2025-001234"
+              }
+            },
+            {
+              key: {
+                text: "Awarded"
+              },
+              value: {
+                text: "25 March 2025"
+              }
+            },
+            {
+              key: {
+                text: "Expires"
+              },
+              value: {
+                text: "25 March 2028"
+              }
+            }
+          ]
+        }) }}
+
+        <h2>Help with your health</h2>
+
+        <p>You’re not currently getting any other health help. You may be entitled to <a href="/entitled-to/#help-with-your-health">help with your health</a>.</p>
+
+        <h2>Employer help</h2>
+
+        <p>You’re not currently getting any other employer help. You may be entitled to <a href="/entitled-to/#employer-help">employer help</a>.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+{% endblock %}

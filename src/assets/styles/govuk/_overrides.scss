@@ -1,0 +1,54 @@
+// --------------------------------
+
+// Overrides
+
+// --------------------------------
+
+html {
+  background-color: govuk-colour("light-grey");
+}
+
+body {
+  background-color: govuk-colour("white");
+  min-height: 100%;
+  height: 100%;
+}
+
+
+// Phase banner
+.phase-banner--no-border {
+  border-bottom: 0;
+}
+
+
+// Dashboard
+.govuk-dashboard {
+  display: flex;
+  flex-direction: column;
+
+  @include govuk-media-query($from: "desktop") {
+    flex-direction: row;
+  }
+
+}
+
+.govuk-dashboard__column {
+  width: 100%;
+
+  @include govuk-media-query($from: "desktop") {
+    display: flex;
+  }
+
+}
+
+
+// Summary card
+.govuk-summary-card {
+  width: 100%;
+}
+
+
+// Secondary text
+.govuk-text--secondary {
+  color: govuk-colour("dark-grey");
+}

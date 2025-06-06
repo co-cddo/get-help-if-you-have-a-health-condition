@@ -1,0 +1,85 @@
+---
+layout: content.njk
+title: Access to Work
+permalink: /applications/applications-in-progress/ATW-2025-001234/
+backlink: /applications/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+<h1>{{ title }}</h1>
+
+<p class="govuk-body">View the details of your application, including its status, key dates, and any required actions.</p>
+
+<h2>Application details</h2>
+
+{% set status = govukComponent("tag", {
+  classes: "govuk-tag--yellow govuk-!-margin-bottom-1",
+  text: "Action needed"
+}) %}
+
+{% set rows = [
+{
+  key: {
+    text: "Status"
+  },
+  value: {
+    html: status + "<p class=\"govuk-body govuk-text--secondary\">You need to provide supporting documents.</p>"
+  }
+},
+{
+  key: {
+    text: "Reference"
+  },
+  value: {
+    text: "ATW-2025-001234"
+  }
+},
+{
+  key: {
+    text: "Received"
+  },
+  value: {
+    text: "18 March 2025"
+  }
+},
+{
+  key: {
+    text: "Deadline"
+  },
+  value: {
+    text: "2 April 2025"
+  }
+}
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>What you need to do</h2>
+
+<p>Your Access to Work application is in progress, but a decision cannot be made until you provide the requested information.</p>
+
+<p>You need to submit a confirmation letter from your employer outlining your job role and how your condition affects your work.</p>
+
+<p>The deadline to submit this information is 2 April 2025.</p>
+
+<ul class="govuk-list govuk-list--spaced">
+  <li><a href="#0">Submit your documents to Access to Work</a></li>
+  <li><a href="#0">Find out how Access to Work can help</a></li>
+</ul>
+
+<hr>
+
+<h2>What this means for you</h2>
+
+<p>Your application remains open, but it will not be processed until the required information is received. If you do not provide it by the deadline, your application may be delayed or closed.</p>
+
+<p>Once you submit the requested documents, DWP will review your application and update you on the next steps.</p>
+
+<p>If you have any questions, you can <a href="#0">contact Access to Work support</a>.</p>

@@ -1,0 +1,52 @@
+---
+layout: content.njk
+title: Accessibility statement
+permalink: /accessibility-statement/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+{% block content %}
+
+  <h1>{{ title }}</h1>
+
+  <p>This website is run by Government Digital Service. We want as many people as possible to be able to use this website. For example, that means you should be able to:</p>
+
+  <ul>
+    <li>change colours, contrast levels and fonts</li>
+    <li>zoom in up to 400% without the text spilling off the screen</li>
+    <li>navigate most of the website using just a keyboard</li>
+    <li>navigate most of the website using speech recognition software</li>
+    <li>listen to most of the website using a screen reader (including the most recent versions of JAWS, NVDA and VoiceOver)</li>
+  </ul>
+
+  <p>We’ve also made the website text as simple as possible to understand.</p>
+
+  <p><a href="https://mcmw.abilitynet.org.uk/">AbilityNet</a> has advice on making your device easier to use if you have a disability.</p>
+
+  <h2>Reporting accessibility problems with this website</h2>
+
+  <p>We are always looking to improve the accessibility of this website.</p>
+
+  <p>If you find any problems not listed on this page or think we are not meeting accessibility requirements, email: <a href="mailto:health-work-research@digital.cabinet-office.gov.uk">health-work-research@digital.cabinet-office.gov.uk</a>.</p>
+
+  <h3>Enforcement procedure</h3>
+
+  <p>The Equality and Human Rights Commission (EHRC) is responsible for enforcing the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 (the ‘accessibility regulations’). If you’re not happy with how we respond to your complaint, <a href="https://equalityadvisoryservice.com/">contact the Equality Advisory and Support Service (EASS)</a>.</p>
+
+  <h2>Technical information about this website’s accessibility</h2>
+
+  <p>Government Digital Service is committed to making its website accessible, in accordance with the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018.</p>
+
+  <h3>Compliance status</h3>
+
+  <p>This website is fully compliant with the <a href="https://w3.org/TR/WCAG22/">Web Content Accessibility Guidelines version 2.2 AA standard</a>.</p>
+
+  <h2>Preparation of this accessibility statement</h2>
+
+  <p>This statement was prepared on {{ page.date | friendlyDateLong }}.</p>
+
+  <p>If you have questions or suggestions, <a href="mailto:health-work-research@digital.cabinet-office.gov.uk">send us your feedback</a>.</p>
+
+{% endblock %}

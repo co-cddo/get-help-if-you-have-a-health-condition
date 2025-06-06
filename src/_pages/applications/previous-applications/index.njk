@@ -1,0 +1,109 @@
+---
+layout: applications.njk
+title: Your applications
+permalink: /applications/previous-applications/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+{% block content %}
+
+  <h2>Previous applications</h2>
+
+  <p>Applications that have expired, been withdrawn, or are no longer active.</p>
+
+  {% set status = govukComponent("tag",
+    {
+      classes: "govuk-tag--grey",
+      text: "Expired"
+    }
+  ) %}
+
+  {% set rows = [
+    { key: { text: "Status" }, value: { html: status } },
+    { key: { text: "Reference" }, value: { text: "BB-2022-004567"} },
+    { key: { text: "Expired" }, value: { text: "20 March 2025" } }
+  ] %}
+
+  {{ govukComponent("summary-list", {
+    card: {
+      title: {
+        text: "Blue Badge"
+      },
+      actions: {
+        items: [
+          {
+            classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+            href: "/applications/previous-applications/BB-2022-004567/",
+            text: "View details"
+          }
+        ]
+      }
+    },
+    rows: rows
+  }) }}
+
+  {% set status = govukComponent("tag",
+    {
+      classes: "govuk-tag--grey govuk-!-margin-bottom-2",
+      text: "Superseded"
+    }
+  ) %}
+
+  {% set rows = [
+    { key: { text: "Status" }, value: { html: status + "<p class=\"govuk-body\">This benefit has been replaced by Personal Independence Payment (PIP).</p>" } },
+    { key: { text: "Reference" }, value: { text: "DLA-2021-002345"} },
+    { key: { text: "Superseded" }, value: { text: "10 May 2024" } }
+  ] %}
+
+  {{ govukComponent("summary-list", {
+    card: {
+      title: {
+        text: "Disability Living Allowance (DLA)"
+      },
+      actions: {
+        items: [
+          {
+            classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+            href: "/applications/previous-applications/DLA-2021-002345/",
+            text: "View details"
+          }
+        ]
+      }
+    },
+    rows: rows
+  }) }}
+
+  {% set status = govukComponent("tag",
+    {
+      classes: "govuk-tag--grey govuk-!-margin-bottom-2",
+      text: "Withdrawn"
+    }
+  ) %}
+
+  {% set rows = [
+    { key: { text: "Status" }, value: { html: status + "<p class=\"govuk-body\">Application withdrawn by Barbara Clark.</p>" } },
+    { key: { text: "Reference" }, value: { text: "ATW-2023-007890"} },
+    { key: { text: "Withdrawn" }, value: { text: "14 September 2024" } }
+  ] %}
+
+  {{ govukComponent("summary-list", {
+    card: {
+      title: {
+        text: "Access to Work"
+      },
+      actions: {
+        items: [
+          {
+            classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+            href: "/applications/previous-applications/ATW-2023-007890/",
+            text: "View details"
+          }
+        ]
+      }
+    },
+    rows: rows
+  }) }}
+
+{% endblock %}

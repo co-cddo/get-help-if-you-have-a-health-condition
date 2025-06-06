@@ -1,0 +1,109 @@
+---
+layout: applications.njk
+title: Your applications
+permalink: /applications/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+{% block content %}
+
+  <h2>Applications in progress</h2>
+
+  <p>Applications being assessed. We’ll let you know if more information is needed.</p>
+
+  {% set status = govukComponent("tag", 
+    {
+      classes: "govuk-tag--yellow",
+      text: "Action needed"
+    }
+  ) %}
+
+  {% set rows = [
+    { key: { text: "Status" }, value: { html: status } },
+    { key: { text: "Reference" }, value: { text: "UC-2025-001234" } },
+    { key: { text: "Deadline" }, value: { text: "15 June 2025" } }
+  ] %}
+
+  {{ govukComponent("summary-list", {
+    card: {
+      title: {
+        text: "Universal Credit"
+      },
+      actions: {
+        items: [
+          {
+            classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+            href: "/applications/applications-in-progress/UC-2025-001234/",
+            text: "View details"
+          }
+        ]
+      }
+    },
+    rows: rows
+  }) }}
+
+  {% set status = govukComponent("tag", 
+    {
+      classes: "govuk-tag--yellow",
+      text: "Action needed"
+    }
+  ) %}
+
+  {% set rows = [
+    { key: { text: "Status" }, value: { html: status } },
+    { key: { text: "Reference" }, value: { text: "ATW-2025-001234" } },
+    { key: { text: "Deadline" }, value: { text: "2 April 2025" } }
+  ] %}
+
+  {{ govukComponent("summary-list", {
+    card: {
+      title: {
+        text: "Access to Work"
+      },
+      actions: {
+        items: [
+          {
+            classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+            href: "/applications/applications-in-progress/ATW-2025-001234/",
+            text: "View details"
+          }
+        ]
+      }
+    },
+    rows: rows
+  }) }}
+
+  {% set status = govukComponent("tag", 
+    {
+      classes: "govuk-tag--light-blue",
+      text: "Pending decision"
+    }
+  ) %}
+
+  {% set rows = [
+    { key: { text: "Status" }, value: { html: status } },
+    { key: { text: "Reference" }, value: { text: "DFG-2025-001234" } },
+    { key: { text: "Decision" }, value: { html: "15 June 2025 <span class=\"govuk-text--secondary\">(estimated)</span>" } }
+  ] %}
+
+  {{ govukComponent("summary-list", {
+    card: {
+      title: {
+        text: "Disability Facilities Grant"
+      },
+      actions: {
+        items: [
+          {
+            classes: "govuk-link--no-visited-state govuk-!-font-weight-regular",
+            href: "/applications/applications-in-progress/DFG-2025-001234/",
+            text: "View details"
+          }
+        ]
+      }
+    },
+    rows: rows
+  }) }}
+
+{% endblock %}

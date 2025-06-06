@@ -1,0 +1,133 @@
+{%- from "govuk-components.njk" import govukComponent -%}
+<!DOCTYPE html>
+<html lang="{{ htmlLang | default("en", true) }}" class="govuk-template {%- if htmlClasses %} {{ htmlClasses }}{% endif %}">
+<head>
+  <meta charset="utf-8">
+
+  {% if tags | includes("fitnote") %}
+    {% set pageTitle = meta.serviceName + ': ' + title + ' - ' + meta.siteName %}
+  {% else %}
+    {% set pageTitle = title + ' - ' + meta.siteName %}
+  {% endif %}
+
+  <title>{{ pageTitle }}</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="{{ themeColor | default('#0b0c0c', true) }}">
+
+  {# Open Graph metadata #}
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ meta.siteDescription | default('Get help if you’re taking time off work due to a health condition') }}">
+  <meta property="og:image" content="{{ meta.siteOgImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:url" content="{{ meta.fullSiteUrl }}{{ page.url }}">
+  <meta property="og:type" content="website">
+
+  {# Canonical #}
+  <link rel="canonical" href="{{ meta.fullSiteUrl }}{{ page.url }}">
+
+  {# Block search engines #}
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  {% block headIcons %}
+    <link rel="icon" sizes="48x48" href="{{ '/assets//images/favicon.ico' | url }}">
+    <link rel="icon" sizes="any" href="{{ '/images/favicon.svg' | url }}" type="image/svg+xml">
+    <link rel="mask-icon" href="{{ '/images/govuk-icon-mask.svg' | url }}" color="{{ themeColor | default('#0b0c0c') }}">
+    <link rel="apple-touch-icon" href="{{ '/images/govuk-icon-180.png' | url }}">
+    <link rel="manifest" href="{{ '/assets/manifest.json' | url }}">
+  {% endblock %}
+
+  {% block head %}{% endblock %}
+
+  {# Site stylesheet #}
+	<link rel="stylesheet" href="{{ '/assets/styles/app.css' | url }}">
+
+</head>
+
+<body class="govuk-template__body">
+
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  {{ govukComponent("skip-link", {
+    text: "Skip to main content",
+    href: "#main-content"
+  }) }}
+
+  {% block header %}
+    {{ govukComponent("header", {
+      classes: "govuk-header--full-width-border",
+      homepageUrl: "https://gov.uk/"
+    }) }}
+  {% endblock %}
+
+  <div class="govuk-width-container">
+
+    {{ govukComponent("phase-banner", {
+      classes: "phase-banner--no-border",
+      tag: {
+        text: "Prototype"
+      },
+      html: "This is a prototype for research purposes only. Please help us improve it by <a class=\"govuk-link govuk-link--no-visited-state\" href=\"\">sharing your feedback</a>."
+    }) }}
+
+  </div>
+
+  {{ govukComponent("service-navigation", {
+    navigation: [
+      {
+        href: "/",
+        text: "Home",
+        active: (page.url == "/")
+      },
+      {
+        href: "/currently-getting/",
+        text: "Currently getting",
+        active: (page.url == "/currently-getting/")
+      },
+      {
+        href: "/entitled-to/",
+        text: "Entitled to",
+        active: (page.url == "/entitled-to/")
+      },
+      {
+        href: "/applications/",
+        text: "Applications",
+        active: (page.url == "/applications/")
+      }
+    ]
+  }) }}
+
+  {% block main %}
+    <div class="govuk-width-container {%- if containerClasses %} {{ containerClasses }}{% endif %}">
+      {% block beforeContent %}{% endblock %}
+      <main class="govuk-main-wrapper {%- if mainClasses %} {{ mainClasses }}{% endif %}" id="main-content" {%- if mainLang %} lang="{{ mainLang }}"{% endif %}>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  {% endblock %}
+
+  {% block footer %}
+    {{ govukComponent("footer", {
+        meta: {
+        html: "<p class=\"govuk-body-s\">This is a prototype used for research and testing only. It is confidential and not for public sharing.</p>",
+        items: [
+          {
+            href: "/cookies-and-privacy-policy/" | absoluteUrl,
+            text: "Cookies and privacy policy"
+          },
+          {
+            href: "/accessibility-statement/" | absoluteUrl,
+            text: "Accessibility statement"
+          }
+        ]
+      }
+    }) }}
+  {% endblock %}
+  
+  {% block bodyEnd %}{% endblock %}
+
+  </body>
+</html>

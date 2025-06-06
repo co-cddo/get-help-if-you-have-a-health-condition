@@ -1,0 +1,83 @@
+---
+layout: content.njk
+title: Universal Credit
+permalink: /applications/applications-in-progress/UC-2025-001234/
+backlink: /applications/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+<h1>{{ title }}</h1>
+
+<p>View the details of your application, including its status, key dates, and any required actions.</p>
+
+<h2>Application details</h2>
+
+{% set status = govukComponent("tag", {
+  classes: "govuk-tag--yellow govuk-!-margin-bottom-1",
+  text: "Action needed"
+}) %}
+
+{% set rows = [
+{
+  key: {
+    text: "Status"
+  },
+  value: {
+    html: status + "<p class=\"govuk-body govuk-text--secondary\">More information is needed before your application can be processed.</p>"
+  }
+},
+{
+  key: {
+    text: "Reference"
+  },
+  value: {
+    text: "UC-2025-001234"
+  }
+},
+{
+  key: {
+    text: "Received"
+  },
+  value: {
+    text: "18 March 2025"
+  }
+},
+{
+  key: {
+    text: "Deadline"
+  },
+  value: {
+    text: "15 June 2025"
+  }
+}
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>What you need to do</h2>
+
+<p>Universal Credit has requested your last three months of bank statements to confirm your financial situation.</p>
+
+<p>You must submit these by 15 June 2025.</p>
+
+<ul>
+  <li>Go to your <a href="#0">Universal Credit account</a> to upload the requested documents</a></li>
+  <li>You can also visit your nearest Jobcentre Plus for assistance</li>
+</ul>
+
+<hr>
+
+<h2>What this means for you</h2>
+
+<p>Your application is still in progress and will not be approved until the required documents are received.</p>
+
+<p>Once the requested documents are submitted, the Department for Work and Pensions (DWP) will review them and update you on the next steps.</p>
+
+<p>If you have any questions, you can <a href="#0">contact Universal Credit support</a>.</p>

@@ -1,0 +1,29 @@
+// --------------------------------
+
+// Card
+
+// --------------------------------
+
+.govuk-card {
+  @include govuk-responsive-padding(6);
+  border: 1px solid $govuk-border-colour;
+  box-sizing: border-box;
+  margin-bottom: govuk-spacing(6);
+  position: relative;
+}
+
+.govuk-card__heading {
+
+  .govuk-heading-m {
+    margin-bottom: govuk-spacing(3);
+  }
+
+}
+
+.govuk-card__content {
+
+  :last-of-type {
+    margin-bottom: 0;
+  }
+
+}

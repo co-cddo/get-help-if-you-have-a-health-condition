@@ -1,0 +1,86 @@
+---
+layout: minimal.njk
+title: You’re entitled to
+permalink: /entitled-to/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+{%- from "src/assets/styles/components/card/macro.njk" import govukCard -%}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+
+    <div class="govuk-grid-column-two-thirds">
+
+      <div class="govuk-prose">
+
+        <h1>{{ title }}</h1>
+
+        <p>We recommend other benefits and support you can get.</p>
+
+        <h2>Benefits and financial help</h2>
+
+        {{ govukCard({
+          items: [
+            {
+              name: "Industrial Injuries Disablement",
+              description: "You might get Industrial Injuries Disablement Benefit (IIDB) if you became ill or are disabled because of an accident or disease.",
+              url: "#0",
+              urlText: "Check if you are eligible"
+            },
+            {
+              name: "Disabled bus pass",
+              description: "Free or discounted bus travel if you have a disability that affects your ability to drive. Availability depends on your local council.",
+              url: "#0",
+              urlText: "Apply for a disabled bus pass"
+            },
+            {
+              name: "Blue Badge",
+              description: "You may be eligible if you have difficulty walking or certain hidden disabilities.",
+              url: "#0",
+              urlText: "Apply for a blue badge"
+            },
+            {
+              name: "Free NHS dental treatment",
+              description: "Covers the cost of NHS prescriptions if you receive certain benefits or have a qualifying health condition.",
+              url: "#0",
+              urlText: "Check if you qualify"
+            }
+          ]
+        }) }}
+
+        <h2>Help with your health</h2>
+
+        {{ govukCard({
+          items: [
+            {
+              name: "Personal Health Budget",
+              description: "You might qualify for a personal health budget from the NHS to support you with treatment, equipment and personal care.",
+              url: "#0",
+              urlText: "Check if you qualify"
+            }
+          ]
+        }) }}
+
+        <h2>Employer help</h2>
+
+        {{ govukCard({
+          items: [
+            {
+              name: "Reasonable adjustments",
+              description: "Reasonable adjustments to make sure workers with disabilities are not substantially disadvantaged when doing their jobs.",
+              url: "#0",
+              urlText: "Check if you qualify for reasonable adjustments"
+            }
+          ]
+        }) }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+{% endblock %}

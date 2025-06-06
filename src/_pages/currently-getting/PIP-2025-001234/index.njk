@@ -1,0 +1,88 @@
+---
+layout: content.njk
+title: Personal Independence Payment
+permalink: /currently-getting/pip-2025-001234/
+backlink: /currently-getting/
+date: Last Modified
+---
+
+{%- from "govuk-components.njk" import govukComponent -%}
+
+<h1>{{ title }}</h1>
+
+<p>View the details of your application, including its status, key dates, and any required actions.</p>
+
+<h2>Award details</h2>
+
+{% set status = govukComponent("tag", {
+  classes: "govuk-tag--green govuk-!-margin-bottom-1",
+  text: "Approved"
+}) %}
+
+{% set rows = [
+  {
+    key: {
+      text: "Status"
+    },
+    value: {
+      html: status
+    }
+  },
+  {
+    key: {
+      text: "Reference"
+    },
+    value: {
+      text: "PIP-2025-001234"
+    }
+  },
+  {
+    key: {
+      text: "Award type"
+    },
+    value: {
+      html: "<p class=\"govuk-body\">Long-term award</p><p class=\"govuk-body govuk-text--secondary\">Review in 3 years</p>"
+    }
+  },
+  {
+    key: {
+      text: "Received"
+    },
+    value: {
+      text: "18 December 2024"
+    }
+  },
+  {
+    key: {
+      text: "Awarded"
+    },
+    value: {
+      text: "18 March 2025"
+    }
+  },
+  {
+    key: {
+      text: "Expires"
+    },
+    value: {
+      text: "18 March 2028"
+    }
+  }
+] %}
+
+{{ govukComponent("summary-list", {
+  classes: "govuk-summary-list--no-border",
+  rows: rows
+}) }}
+
+<hr>
+
+<h2>What happens next</h2>
+
+<p>Your Personal Independence Payment award has been approved for a 3-year period, starting from 18 March 2025.</p>
+
+<p>You will receive regular monthly payments based on the level of award you’ve been granted.</p>
+
+<p>Your award will be reviewed in March 2028 to assess whether you still qualify for PIP based on your condition.</p>
+
+<p><a href="#0">Report a change in cicumstances</a></p>
