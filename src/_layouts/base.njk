@@ -51,6 +51,10 @@
 
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
 
+  {% if page.url != "/cookies-and-privacy-policy/" %}
+    {% include "cookie-banner.njk" ignore missing %}
+  {% endif %}
+
   {{ govukComponent("skip-link", {
     text: "Skip to main content",
     href: "#main-content"
@@ -126,6 +130,9 @@
       }
     }) }}
   {% endblock %}
+
+  <script src="{{ '/assets/scripts/cookie-manager.js' | url }}"></script>
+  <script src="{{ '/assets/scripts/cookie.js' | url }}" defer></script>
   
   {% block bodyEnd %}{% endblock %}
 

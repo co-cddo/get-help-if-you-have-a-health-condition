@@ -1,10 +1,14 @@
 {% extends "./base.njk" %}
 
 {% block beforeContent %}
-  {{ govukComponent("back-link", {
-    href: backlink | url,
-    text: "Back"
-  }) }}
+
+  {% if (page.url != "/accessibility-statement/") and (page.url != "/cookies-and-privacy-policy/") %}
+    {{ govukComponent("back-link", {
+      href: backlink | url,
+      text: "Back"
+    }) }}
+  {% endif %}
+
 {% endblock %}
 
 {% block content %}
@@ -12,9 +16,17 @@
 
     <div class="govuk-grid-column-two-thirds">
 
+      {% if (page.url == "/cookies-and-privacy-policy/") %}
+        {% include "cookie-success.njk" ignore missing %}
+      {% endif %}
+
       <div class="govuk-prose">
         {{ content | safe }}
       </div>
+
+      {% if (page.url == "/cookies-and-privacy-policy/") %}
+        {% include "cookie-form.njk" ignore missing %}
+      {% endif %}
 
     </div>
 
