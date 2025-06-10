@@ -33,6 +33,7 @@ module.exports = async function (eleventyConfig) {
 
   // Passthrough assets
   eleventyConfig.addPassthroughCopy({
+    "node_modules/govuk-frontend/dist/govuk/govuk-frontend.min.js": "assets/scripts/govuk-frontend.min.js",
     "node_modules/govuk-frontend/dist/govuk/assets/images/": "assets/images",
     "node_modules/govuk-frontend/dist/govuk/assets/fonts/": "assets/fonts",
     "src/assets/manifest.json": "manifest.json",

@@ -131,6 +131,13 @@
     }) }}
   {% endblock %}
 
+  <script type="module" src="{{ '/assets/scripts/govuk-frontend.min.js' | url }}"></script>
+
+  <script type="module">
+    import { initAll } from "{{ '/assets/scripts/govuk-frontend.min.js' | url }}"
+    initAll()
+  </script>
+
   <script src="{{ '/assets/scripts/cookie-manager.js' | url }}"></script>
   <script src="{{ '/assets/scripts/cookie.js' | url }}" defer></script>
   
